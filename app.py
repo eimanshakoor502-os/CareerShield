@@ -14,7 +14,7 @@ from portal import analyse, top_cities, top_skills
 from search import filter_jobs
 
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(32)
+app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB upload limit
 
 FIELDS = ("title", "company", "location", "description")
