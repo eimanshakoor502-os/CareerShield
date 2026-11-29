@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Scam Check{% endblock %}
+{% block content %}
+<h1>Check a job message</h1>
+
+<form class="card" method="post">
+  <label for="description">Paste the job or internship message</label>
+  <textarea id="description" name="description" rows="8" required>{{ text }}</textarea>
+  <button class="button" type="submit">Check</button>
+</form>
+
+{% if result %}
+  <section class="card">
+    <span class="badge {{ result.level }}">{{ result.verdict }}</span>
+    <p>Risk score: <strong>{{ result.score }} / 100</strong></p>
+    <progress max="100" value="{{ result.score }}">{{ result.score }}</progress>
+    {% if result.reasons %}
+      <ul>{% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+    {% endif %}
+    <p class="muted">This checks common signs only. It cannot prove a job is genuine.</p>
+  </section>
+{% endif %}
+{% endblock %}

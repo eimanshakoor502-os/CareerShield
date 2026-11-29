@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Add Job{% endblock %}
+{% block content %}
+<h1>Add a job</h1>
+<form method="post" action="{{ url_for('logout') }}">
+  <input type="hidden" name="token" value="{{ token }}">
+  <button class="button" type="submit">Logout</button>
+</form>
+
+{% if error %}<p class="card alert">{{ error }}</p>{% endif %}
+
+<form class="card" method="post">
+  <input type="hidden" name="token" value="{{ token }}">
+
+  <label for="title">Job title</label>
+  <input type="text" id="title" name="title" value="{{ form.title }}" required>
+
+  <label for="company">Company</label>
+  <input type="text" id="company" name="company" value="{{ form.company }}" required>
+
+  <label for="location">City or Remote</label>
+  <input type="text" id="location" name="location" value="{{ form.location }}" required>
+
+  <label for="salary">Salary (optional)</label>
+  <input type="text" id="salary" name="salary" value="{{ form.salary }}" placeholder="e.g. Rs 50,000 per month">
+
+  <label for="description">Description (write the required skills, e.g. Python, SQL)</label>
+  <textarea id="description" name="description" rows="6" required>{{ form.description }}</textarea>
+
+  <label for="apply_link">Apply link (optional): website or mailto:hr@company.com</label>
+  <input type="text" id="apply_link" name="apply_link" value="{{ form.apply_link }}" placeholder="https://...">
+
+  <label for="image_url">Image link (optional): must start with https://</label>
+  <input type="text" id="image_url" name="image_url" value="{{ form.image_url }}" placeholder="https://.../poster.jpg">
+
+  <button class="button" type="submit">Save job</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('jobs') }}">&larr; All jobs</a></p>
+
+<div class="detail">
+  {% include "job_card.html" %}
+
+  <aside class="card">
+    <h2>Scam check</h2>
+    <span class="badge {{ job.status }}">{{ 'No warning signs' if job.status == 'genuine' else 'Suspicious' }}</span>
+    <p>Risk score: <strong>{{ job.scan.score }} / 100</strong></p>
+    <progress max="100" value="{{ job.scan.score }}">{{ job.scan.score }}</progress>
+    {% if job.scan.reasons %}
+      <ul>{% for reason in job.scan.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+    {% elif job.status == 'suspicious' %}
+      <p>This job was saved as suspicious.</p>
+    {% else %}
+      <p>No common warning signs were found.</p>
+    {% endif %}
+    <h3>Before you apply</h3>
+    <ul>
+      <li>Never pay a fee to get a job.</li>
+      <li>Never share an OTP or PIN.</li>
+      <li>Confirm the job on the company's official website.</li>
+    </ul>
+    <p class="muted">This automatic check cannot prove a job is genuine.</p>
+  </aside>
+</div>
+{% endblock %}

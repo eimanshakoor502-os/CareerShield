@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Match CV{% endblock %}
+{% block content %}
+<h1>Match jobs to your CV</h1>
+
+{% if error %}<p class="card alert">{{ error }}</p>{% endif %}
+
+<form class="card" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="token" value="{{ token }}">
+  <label for="cv">Your CV (PDF or DOCX, up to 2 MB)</label>
+  <input type="file" id="cv" name="cv" accept=".pdf,.docx" required>
+  <button class="button" type="submit">Find matching jobs</button>
+  <p class="muted">Your CV is read only to find skills. This app does not save it.</p>
+</form>
+
+{% if skills is not none %}
+  {% if skills %}
+    <h2>Skills found in your CV</h2>
+    <p>{% for skill in skills %}<span class="chip">{{ skill }}</span>{% endfor %}</p>
+
+    <h2>Matching jobs ({{ jobs|length }})</h2>
+    <div class="grid">
+    {% for job in jobs %}
+      {% include "job_card.html" %}
+    {% else %}
+      <p>No matching job yet. Add more jobs and try again.</p>
+    {% endfor %}
+    </div>
+    <p class="muted">Jobs marked suspicious are hidden here. Still verify every company yourself.</p>
+  {% else %}
+    <p class="card alert">No known skills found. Add a skills section to your CV.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

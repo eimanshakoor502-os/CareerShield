@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Search jobs and spot scams before you apply</h1>
+  <p>{{ total }} jobs listed &middot; {{ flagged }} flagged as suspicious</p>
+</section>
+
+{% include "search_form.html" %}
+
+{% if cities %}
+  <h2>Browse by city</h2>
+  <p>{% for name, count in cities %}<a class="chip" href="{{ url_for('jobs', city=name) }}">{{ name }} ({{ count }})</a>{% endfor %}</p>
+{% endif %}
+
+{% if skills %}
+  <h2>Browse by skill</h2>
+  <p>{% for name, count in skills %}<a class="chip" href="{{ url_for('jobs', q=name) }}">{{ name }} ({{ count }})</a>{% endfor %}</p>
+{% endif %}
+
+<h2>Latest jobs</h2>
+{% for job in latest %}
+  {% include "job_row.html" %}
+{% else %}
+  <p>No jobs to show yet.</p>
+{% endfor %}
+
+<div class="grid">
+  <a class="card tile" href="{{ url_for('match') }}">
+    <h2>Match your CV</h2><p>Upload your CV to see jobs that fit your skills.</p>
+  </a>
+  <a class="card tile" href="{{ url_for('check') }}">
+    <h2>Got a job message?</h2><p>Paste it to check for scam warning signs.</p>
+  </a>
+</div>
+{% endblock %}

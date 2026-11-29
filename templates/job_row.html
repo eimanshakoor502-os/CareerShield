@@ -1,0 +1,27 @@
+<article class="card row">
+  <div class="logo" aria-hidden="true">{{ job.company[:1]|upper }}</div>
+  <div class="info">
+    <h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
+    <p><strong>{{ job.company }}</strong> &middot; {{ job.location }}</p>
+    <p class="meta">
+      <span>Salary: <strong>{{ job.salary or 'Not stated' }}</strong></span>
+      {% if job.age %}
+        <span>{{ 'Updated' if job.source == 'Jooble' else 'Posted' }} {{ job.age }}</span>
+      {% else %}
+        <span>Date not available</span>
+      {% endif %}
+    </p>
+    {% if job.source %}
+      <p class="muted">Source:
+        {% if job.apply_link and job.apply_link.startswith(('https://', 'http://')) %}
+          <a href="{{ job.apply_link }}" target="_blank" rel="noopener">{{ job.source }}{% if job.status != 'genuine' %} (original listing, be careful){% endif %}</a>
+        {% else %}{{ job.source }}{% endif %}
+      </p>
+    {% endif %}
+    <p>{% for s in job.skills %}<span class="chip">{{ s }}</span>{% endfor %}</p>
+  </div>
+  <div class="side">
+    <span class="badge {{ job.status }}">{{ 'No warning signs' if job.status == 'genuine' else 'Suspicious' }}</span>
+    <a class="button" href="{{ url_for('job_detail', job_id=job.id) }}">View job</a>
+  </div>
+</article>
