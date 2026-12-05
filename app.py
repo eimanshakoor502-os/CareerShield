@@ -7,7 +7,7 @@ import time
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 
 from cv import find_skills, match_jobs, read_cv
-from db import add_job, get_jobs
+from db import STATE, add_job, get_jobs
 from detector import check_job
 from import_jobs import auto_import
 from portal import analyse, top_cities, top_skills
@@ -19,6 +19,9 @@ app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024  # 2 MB upload limit
 
 FIELDS = ("title", "company", "location", "description")
 LINK_FIELDS = ("apply_link", "image_url", "salary")  # optional
+@app.context_processor
+def offline_flag():
+    return {"offline": STATE["offline"]}
 
 
 def form_token():

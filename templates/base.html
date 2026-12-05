@@ -17,6 +17,9 @@
       </div>
     </nav>
   </header>
+  {% if offline %}
+  <div class="offline-note">Offline mode: showing jobs saved on this computer. Connect to the internet to refresh.</div>
+  {% endif %}
   <main>
     {% block content %}{% endblock %}
   </main>
