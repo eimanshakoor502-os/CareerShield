@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}CV Builder{% endblock %}
+{% block content %}
+<div class="no-print">
+  <h1>Build your CV</h1>
+  <p class="muted">Enter your details. CareerShield prepares a clean CV and shows jobs that match your skills. Nothing is saved.</p>
+
+  {% if error %}<p class="card alert">{{ error }}</p>{% endif %}
+
+  <form class="card" method="post">
+    <input type="hidden" name="token" value="{{ token }}">
+
+    <label for="name">Full name *</label>
+    <input type="text" id="name" name="name" value="{{ form.name }}" required>
+
+    <label for="title">Headline (e.g. BS IT student, Python developer)</label>
+    <input type="text" id="title" name="title" value="{{ form.title }}">
+
+    <label for="email">Email</label>
+    <input type="text" id="email" name="email" value="{{ form.email }}">
+
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" name="phone" value="{{ form.phone }}">
+
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" value="{{ form.city }}">
+
+    <label for="skills">Your skills * (separate with commas, e.g. Python, Flask, SQL, SEO)</label>
+    <textarea id="skills" name="skills" rows="3" required>{{ form.skills }}</textarea>
+
+    <label for="summary">Short summary (optional, we write one if you leave it empty)</label>
+    <textarea id="summary" name="summary" rows="3">{{ form.summary }}</textarea>
+
+    <label for="education">Education (one line each)</label>
+    <textarea id="education" name="education" rows="3">{{ form.education }}</textarea>
+
+    <label for="projects">Projects (one line each)</label>
+    <textarea id="projects" name="projects" rows="3">{{ form.projects }}</textarea>
+
+    <label for="experience">Experience or internships (one line each)</label>
+    <textarea id="experience" name="experience" rows="3">{{ form.experience }}</textarea>
+
+    <label for="certifications">Certifications (one line each)</label>
+    <textarea id="certifications" name="certifications" rows="3">{{ form.certifications }}</textarea>
+
+    <button class="button" type="submit">Build my CV</button>
+  </form>
+</div>
+
+{% if cv %}
+  <div class="no-print">
+    <button class="button" type="button" onclick="window.print()">Print or save as PDF</button>
+  </div>
+
+  <article class="card cv" id="cv">
+    <h1>{{ cv.name }}</h1>
+    {% if cv.title %}<p class="cv-title">{{ cv.title }}</p>{% endif %}
+    <p class="cv-contact">{{ [cv.email, cv.phone, cv.city]|select|join(' | ') }}</p>
+
+    <h2>Summary</h2>
+    <p>{{ cv.summary }}</p>
+
+    <h2>Skills</h2>
+    <p>{{ cv.skills|join(', ') }}</p>
+
+    {% for label, items in [('Education', cv.education), ('Projects', cv.projects), ('Experience', cv.experience), ('Certifications', cv.certifications)] %}
+      {% if items %}
+        <h2>{{ label }}</h2>
+        <ul>{% for item in items %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% endif %}
+    {% endfor %}
+  </article>
+
+  <div class="no-print">
+    <h2>Jobs that match your skills</h2>
+    {% for job in jobs %}
+      {% include "job_row.html" %}
+    {% else %}
+      <p>No matching job yet. Try adding more skills.</p>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

@@ -7,6 +7,7 @@ import time
 from flask import Flask, abort, redirect, render_template, request, session, url_for
 
 from cv import find_skills, match_jobs, read_cv
+from cvmaker import CV_FIELDS, build_cv
 from db import STATE, add_job, get_jobs
 from detector import check_job
 from import_jobs import auto_import
@@ -174,6 +175,27 @@ def match():
                 skills, error = None, "Jobs could not be loaded. Check the terminal."
 
     return render_template("match.html", skills=skills, jobs=results,
+                           error=error, token=form_token())
+
+
+@app.route("/cv-builder", methods=["GET", "POST"])
+def cv_builder():
+    form = {name: request.form.get(name, "").strip() for name in CV_FIELDS}
+    cv, results, error = None, [], None
+
+    if request.method == "POST":
+        check_token()
+        try:
+            cv = build_cv(form)
+            # Skills typed by the user, plus skills found in projects and experience
+            text = " ".join(cv["skills"] + cv["projects"] + cv["experience"])
+            results = match_jobs(find_skills(text), load_jobs())[:6]
+        except ValueError as exc:
+            error = str(exc)
+        except Exception as exc:
+            app.logger.error("Could not match jobs: %s", exc)
+
+    return render_template("cv_builder.html", form=form, cv=cv, jobs=results,
                            error=error, token=form_token())
 
 

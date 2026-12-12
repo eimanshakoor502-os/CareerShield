@@ -207,3 +207,25 @@ h3 a:hover { color: var(--brand); }
   .detail { grid-template-columns: 1fr; }
   .hero { padding: 36px 20px; }
 }
+.cv { padding: 36px; }
+.cv h1 { margin: 0; }
+.cv h2 {
+  margin: 20px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--brand);
+  color: var(--brand);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.cv p { margin: 4px 0; }
+.cv ul { margin: 0; padding-left: 20px; }
+.cv-title { font-size: 1.1rem; color: var(--muted); }
+.cv-contact { color: var(--muted); }
+
+@media print {
+  header, footer, .offline-note, .no-print { display: none !important; }
+  body { background: #ffffff; }
+  main { max-width: none; padding: 0; }
+  .cv { padding: 0; border: 0; box-shadow: none; }
+}
