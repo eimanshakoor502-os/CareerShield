@@ -32,7 +32,11 @@ def get_jobs():
         try:
             jobs = fetch_jobs()
             STATE["offline"] = False
-            CACHE_FILE.write_text(json.dumps(jobs), encoding="utf-8")
+                        try:
+                CACHE_FILE.write_text(json.dumps(jobs), encoding="utf-8")
+            except OSError:
+                pass  # read-only hosting (for example Vercel): the cache is optional
+            return jobs
             return jobs
         except (requests.RequestException, RuntimeError) as exc:
             STATE["offline"] = True
