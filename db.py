@@ -46,23 +46,6 @@ def get_jobs():
         return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return DEMO_JOBS
-            jobs = fetch_jobs()
-            STATE["offline"] = False
-                        try:
-                CACHE_FILE.write_text(json.dumps(jobs), encoding="utf-8")
-            except OSError:
-                pass  # read-only hosting (for example Vercel): the cache is optional
-            return jobs
-            return jobs
-        except (requests.RequestException, RuntimeError) as exc:
-            STATE["offline"] = True
-            STATE["retry_at"] = time.time() + 60  # do not wait for the network on every page
-            print(f"Offline mode: {type(exc).__name__}. Showing saved jobs.")
-
-    try:
-        return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return DEMO_JOBS
 
 
 def fetch_jobs():
